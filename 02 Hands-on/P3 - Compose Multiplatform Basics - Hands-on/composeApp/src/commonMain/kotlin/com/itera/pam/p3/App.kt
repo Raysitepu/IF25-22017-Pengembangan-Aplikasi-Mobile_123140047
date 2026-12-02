@@ -1,67 +1,61 @@
 package com.itera.pam.p3
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.itera.pam.p3.latihan.Handson1Screen
-import com.itera.pam.p3.latihan.Handson2Screen
-import com.itera.pam.p3.latihan.Handson3Screen
-import com.itera.pam.p3.solusi.Handson1ScreenSolusi
-import com.itera.pam.p3.solusi.Handson2ScreenSolusi
-import com.itera.pam.p3.solusi.Handson3ScreenSolusi
-
-// Menu sederhana berbasis state (BUKAN Navigation Component — itu materi
-// Pertemuan 5) untuk berpindah antar layar latihan/solusi di hands-on ini.
-private enum class Screen(val label: String) {
-    Menu("Menu"),
-    Latihan1("Latihan 1 - ProfileCard"), Solusi1("Solusi 1"),
-    Latihan2("Latihan 2 - Login Form"), Solusi2("Solusi 2"),
-    Latihan3("Latihan 3 - Product List"), Solusi3("Solusi 3"),
-}
+import com.itera.pam.p3.latihan.*
 
 @Composable
 fun App() {
     MaterialTheme {
-        var screen by remember { mutableStateOf(Screen.Menu) }
+        var halaman by remember { mutableStateOf(0) }
 
-        Surface(modifier = Modifier.fillMaxSize()) {
+        Surface(
+            modifier = Modifier.fillMaxSize()
+        ) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
+                    .safeContentPadding()
                     .padding(16.dp)
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                if (screen != Screen.Menu) {
-                    Button(onClick = { screen = Screen.Menu }) { Text("< Kembali ke Menu") }
+                if (halaman != 0) {
+                    OutlinedButton(
+                        onClick = { halaman = 0 }
+                    ) {
+                        Text("Kembali")
+                    }
                 }
-                when (screen) {
-                    Screen.Menu -> {
-                        Text("Hands-on Pertemuan 3")
-                        Text("Compose Multiplatform Basics")
-                        Screen.entries.filter { it != Screen.Menu }.forEach { s ->
-                            Button(onClick = { screen = s }) { Text(s.label) }
+
+                when (halaman) {
+                    0 -> {
+                        Text(
+                            "Hands-on Pertemuan 3",
+                            style = MaterialTheme.typography.titleLarge
+                        )
+
+                        Button(onClick = { halaman = 1 }) {
+                            Text("Hands-on 1 - ProfileCard")
+                        }
+
+                        Button(onClick = { halaman = 2 }) {
+                            Text("Hands-on 2 - Login Form")
+                        }
+
+                        Button(onClick = { halaman = 3 }) {
+                            Text("Hands-on 3 - Product List")
                         }
                     }
 
-                    Screen.Latihan1 -> Handson1Screen()
-                    Screen.Solusi1 -> Handson1ScreenSolusi()
-                    Screen.Latihan2 -> Handson2Screen()
-                    Screen.Solusi2 -> Handson2ScreenSolusi()
-                    Screen.Latihan3 -> Handson3Screen()
-                    Screen.Solusi3 -> Handson3ScreenSolusi()
+                    1 -> Handson1Screen()
+                    2 -> Handson2Screen()
+                    3 -> Handson3Screen()
                 }
             }
         }
