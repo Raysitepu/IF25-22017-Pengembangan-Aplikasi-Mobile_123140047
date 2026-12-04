@@ -9,11 +9,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
+import androidx.navigation.toRoute
+import kotlinx.serialization.Serializable
+
+@Serializable
+object RuteHome
+
+@Serializable
+data class RuteDetailItem(
+    val itemId: Int
+)
 
 private data class Item(
     val id: Int,
@@ -33,29 +41,21 @@ fun Handson2Screen() {
 
     NavHost(
         navController = navController,
-        startDestination = "home"
+        startDestination = RuteHome
     ) {
 
-        composable("home") {
+        composable<RuteHome> {
             HomeListScreen(navController)
         }
 
-        composable(
-            route = "detail/{itemId}",
-            arguments = listOf(
-                navArgument("itemId") {
-                    type = NavType.IntType
-                }
-            )
-        ) { backStackEntry ->
+        composable<RuteDetailItem> { backStackEntry ->
 
-            val itemId =
-                backStackEntry.arguments
-                    ?.getInt("itemId") ?: -1
+            val rute =
+                backStackEntry.toRoute<RuteDetailItem>()
 
             DetailItemScreen(
                 navController,
-                itemId
+                rute.itemId
             )
         }
     }
@@ -65,8 +65,9 @@ fun Handson2Screen() {
 private fun HomeListScreen(
     navController: NavHostController
 ) {
-    Column(modifier = Modifier.padding(16.dp)) {
-
+    Column(
+        modifier = Modifier.padding(16.dp)
+    ) {
         Text("Daftar Item")
 
         daftarItem.forEach { item ->
@@ -74,7 +75,7 @@ private fun HomeListScreen(
             Button(
                 onClick = {
                     navController.navigate(
-                        "detail/${item.id}"
+                        RuteDetailItem(item.id)
                     )
                 }
             ) {
@@ -94,11 +95,17 @@ private fun DetailItemScreen(
         it.id == itemId
     }
 
-    Column(modifier = Modifier.padding(16.dp)) {
+    Column(
+        modifier = Modifier.padding(16.dp)
+    ) {
 
         Text("Detail Item")
+
         Text("ID: $itemId")
-        Text("Nama: ${item?.nama ?: "(tidak ditemukan)"}")
+
+        Text(
+            "Nama: ${item?.nama ?: "(tidak ditemukan)"}"
+        )
 
         Button(
             onClick = {
