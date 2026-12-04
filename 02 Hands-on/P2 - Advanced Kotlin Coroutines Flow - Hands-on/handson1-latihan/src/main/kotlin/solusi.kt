@@ -1,3 +1,5 @@
+package contoh.solusi1
+
 import kotlinx.coroutines.*
 
 suspend fun fetchUserProfile(userId: String): String {

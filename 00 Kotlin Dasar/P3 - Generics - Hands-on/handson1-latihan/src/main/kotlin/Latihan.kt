@@ -1,28 +1,39 @@
-// Hands-on 1: Generic Class — Box<T>
-// Tugas: Lengkapi class generik Box<T> yang menyimpan satu nilai bertipe T,
-// lalu tambahkan fungsi map<R> yang mengubah isi Box menjadi Box<R> baru
-// menggunakan fungsi transformasi, tanpa mengubah Box aslinya.
-
 class Box<T>(val value: T) {
-    // TODO 1: Tambahkan fungsi generik map<R>(transform: (T) -> R): Box<R>
-    // yang mengembalikan Box<R> baru berisi hasil transform(value)
+    fun <R> map(transform: (T) -> R): Box<R> = Box(transform(value))
+}
 
+data class Product(
+    val nama: String,
+    val harga: Int,
+    val stok: Int
+)
+
+fun produkDiAtasHarga(
+    produk: List<Product>,
+    minHarga: Int
+): List<String> {
+
+    return produk
+        .filter { it.harga > minHarga }
+        .sortedBy { it.harga }
+        .map { it.nama }
 }
 
 fun main() {
-    val intBox = Box(23)
-    println("intBox.value = ${intBox.value}")
+    val angka = Box(42)
+    val teks = angka.map { "Nilai: $it" }
+    println(teks.value)
 
-    val cupBox = Box("cup") // Tipe parameter bisa di-infer
-    println("cupBox.value = ${cupBox.value}")
+    val katalog = listOf(
+        Product("Mouse Wireless", 75_000, 20),
+        Product("Keyboard Mechanical", 450_000, 5),
+        Product("Monitor 24 inch", 1_500_000, 3),
+        Product("USB Flashdisk 32GB", 60_000, 50),
+        Product("Webcam HD", 250_000, 8)
+    )
 
-    // TODO 2: Gunakan map untuk mengubah intBox (Box<Int>) menjadi Box<String>
-    // berisi representasi string dari angkanya, misal "Angka: 23"
-    // val stringBox = intBox.map { ... }
-    // println("stringBox.value = ${stringBox.value}")
+    val hasil = produkDiAtasHarga(katalog, 100_000)
 
-    // TODO 3: Gunakan map untuk mengubah cupBox (Box<String>) menjadi Box<Int>
-    // berisi panjang string-nya
-    // val lengthBox = cupBox.map { ... }
-    // println("lengthBox.value = ${lengthBox.value}")
+    println("Produk dengan harga di atas Rp100.000 (termurah dulu):")
+    println(hasil)
 }

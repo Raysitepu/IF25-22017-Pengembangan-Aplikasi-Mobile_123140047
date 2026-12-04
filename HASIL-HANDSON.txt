@@ -1,0 +1,40 @@
+HASIL PENGERJAAN DAN VERIFIKASI HANDS-ON IF25
+Tanggal: 4 Desember 2026 (Asia/Bangkok)
+
+Cakupan:
+- 00 Kotlin Dasar P1-P13: 39 latihan sudah dilengkapi.
+- 02 Hands-on P1-P10: 30 latihan sudah dilengkapi.
+- Total 69 latihan dalam 23 proyek Gradle.
+
+Hasil verifikasi lokal:
+- Build seluruh 13 proyek Kotlin Dasar: LULUS.
+- Build KMP P2 (Kotlin/JVM): LULUS.
+- Kompilasi Desktop dan Android pada KMP P1, P3-P10: LULUS.
+- 23 unit test: LULUS, tanpa failure atau error.
+  Kotlin Dasar P9: 9 test.
+  KMP P6: 3 test alur loading, error/retry, dan pembatalan.
+  KMP P7: 1 test catatan/preferensi tetap ada setelah database dibuka ulang.
+  KMP P9: 5 test parsing Gemini, respons kosong, error jaringan,
+          pembatalan, dan penyusunan prompt.
+  KMP P10: 5 test counter, fake clock, dan resolusi Koin.
+- 39 pemeriksaan program konsol/HTTP: LULUS.
+  Mencakup 36 program Kotlin Dasar di luar P9 dan 3 program KMP P2.
+  HTTP P13 memeriksa isi respons, JSON, POST echo (termasuk bytes dan body
+  kosong), serta status 404 dan 405.
+  Contoh pengambilan profil dan posting paralel KMP P2 selesai sekitar 1 detik.
+
+Perbaikan pendukung:
+- Gradle Wrapper 8.9 tersedia di setiap proyek; gunakan JDK 17.
+- Modul/rujukan solusi pengajar yang tidak ada tidak dibutuhkan untuk build.
+- Latihan P4/P5 Kotlin Dasar mengikuti soal collections/functional programming.
+- Hierarki source set iOS dan dependensi serialization navigasi dilengkapi.
+- Database Desktop P7 menggunakan file ~/.if25/handson-p7.db.
+- Getaran Android menangani versi API 24-25 maupun API 26 ke atas.
+- Cara menjalankan latihan tersedia pada bagian Hasil Pengerjaan di README.md.
+
+Batas verifikasi:
+- iOS belum dibangun; memerlukan macOS, Xcode, dan proyek iosApp.
+- Tampilan belum diuji secara interaktif di emulator/perangkat.
+- Request Gemini sungguhan belum dikirim karena API key masih placeholder.
+  Test AI memakai Ktor MockEngine; layar chat memakai MockAiRepository.
+- Build output, konfigurasi mesin, dan kredensial tidak disertakan dalam commit.

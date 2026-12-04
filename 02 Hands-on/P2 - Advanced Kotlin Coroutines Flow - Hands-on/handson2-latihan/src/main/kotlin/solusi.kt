@@ -1,3 +1,5 @@
+package contoh.solusi2
+
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlin.random.Random

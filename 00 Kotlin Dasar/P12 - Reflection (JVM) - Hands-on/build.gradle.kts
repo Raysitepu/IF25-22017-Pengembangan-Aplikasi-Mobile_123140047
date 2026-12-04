@@ -4,6 +4,10 @@ plugins {
 
 subprojects {
     apply(plugin = "org.jetbrains.kotlin.jvm")
+    apply(plugin = "application")
+    configure<org.gradle.api.plugins.JavaApplication> {
+        mainClass.set("LatihanKt")
+    }
 
     repositories {
         mavenCentral()

@@ -29,6 +29,7 @@ kotlin {
     }
 
     jvm("desktop")
+    applyDefaultHierarchyTemplate()
 
     sourceSets {
         val desktopMain by getting

@@ -2,6 +2,33 @@
 
 Mata kuliah ini mempelajari pengembangan aplikasi mobile multiplatform menggunakan **Kotlin Multiplatform (KMP)** dan **Compose Multiplatform**. Mahasiswa belajar membuat aplikasi yang berjalan di Android dan iOS dengan satu codebase, termasuk integrasi dengan sistem cerdas (AI).
 
+## Hasil Pengerjaan Hands-on
+
+Latihan pada `00 Kotlin Dasar/` (P1–P13, 39 latihan) dan `02 Hands-on/` (P1–P10, 30 latihan) sudah dilengkapi pada branch ini. Setiap proyek menyediakan Gradle Wrapper 8.9; gunakan JDK 17. Proyek KMP juga membutuhkan Android SDK 35 untuk target Android.
+
+Buka folder pertemuan yang ingin dijalankan, kemudian gunakan perintah berikut di PowerShell:
+
+```powershell
+# Kotlin Dasar: menjalankan satu latihan (ganti nomor modul sesuai kebutuhan)
+.\gradlew.bat :handson1-latihan:run
+
+# Kotlin Dasar P9: menjalankan seluruh unit test
+.\gradlew.bat test
+
+# KMP P2 memakai modul Kotlin/JVM, sama seperti Kotlin Dasar
+.\gradlew.bat :handson1-latihan:run
+
+# KMP P1 dan P3–P10: menjalankan aplikasi Desktop
+.\gradlew.bat :composeApp:run
+
+# KMP: kompilasi Android dan menjalankan test Desktop
+.\gradlew.bat :composeApp:compileDebugKotlinAndroid :composeApp:desktopTest
+```
+
+Menu aplikasi menampilkan tiga latihan yang sudah diisi. Modul dan menu solusi pengajar yang tidak disertakan pada checkout ini tidak diperlukan untuk build. Pada P7, catatan dan preferensi Desktop disimpan di `~/.if25/handson-p7.db`, sehingga tetap tersedia setelah aplikasi ditutup. Pada P9, layar chat menggunakan mock secara default; panggilan Gemini sungguhan memerlukan API key pribadi di `ApiConfig.kt`. Jangan commit key tersebut. Model contoh menggunakan [Gemini 3.5 Flash-Lite](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite) melalui [REST generateContent](https://aistudio.google.com/api-reference/generate-content).
+
+Build iOS memerlukan macOS, Xcode, dan proyek `iosApp/` sebagaimana dijelaskan pada README tiap pertemuan.
+
 Kelas ini **tanpa UTS**. Pertemuan 1 sampai 10 adalah materi dengan latihan yang diobservasi setiap pertemuan. Pertemuan 11 sampai 16 adalah proyek kelompok yang dinilai lewat tes lisan, ditutup Demo Day di jadwal UAS.
 
 ## Identitas Mata Kuliah

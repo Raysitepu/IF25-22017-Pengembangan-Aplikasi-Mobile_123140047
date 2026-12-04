@@ -30,6 +30,7 @@ kotlin {
     }
 
     jvm("desktop")
+    applyDefaultHierarchyTemplate()
 
     sourceSets {
         val desktopMain by getting
@@ -59,6 +60,9 @@ kotlin {
             implementation(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.sqldelight.sqlite.driver)
+        }
+        commonTest.dependencies {
+            implementation(kotlin("test"))
         }
     }
 }

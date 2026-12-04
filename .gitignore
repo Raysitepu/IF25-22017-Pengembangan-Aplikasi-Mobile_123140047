@@ -3,3 +3,10 @@
 
 # OS cruft
 .DS_Store
+
+# Local build outputs and machine-specific configuration
+**/.gradle/
+**/.kotlin/
+**/build/
+**/local.properties
+.idea/
